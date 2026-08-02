@@ -64,8 +64,22 @@ class UserEmail(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
 
 class AccessCode(UUIDPrimaryKeyMixin, TimestampMixin, Base):
-    """Código temporal de seis dígitos almacenado mediante hash."""
+    """Código temporal de seis dígitos almacenado mediante hash.
+
+    Semántica temporal:
+    - ``created_at``: generación / solicitud.
+    - ``sent_at``: envío aceptado por el canal (NULL hasta entonces).
+    """
     __tablename__ = "access_codes"
+    __table_args__ = (
+        Index(
+            "uq_access_codes_one_active_per_email_purpose",
+            "user_email_id",
+            "purpose",
+            unique=True,
+            postgresql_where=text("status = 'ACTIVE'"),
+        ),
+    )
     user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True, default=None)
     user_email_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("user_emails.id", ondelete="CASCADE"), nullable=False, index=True)
     purpose: Mapped[str] = mapped_column(enum_col(AccessCodePurpose), nullable=False, index=True)
@@ -74,7 +88,7 @@ class AccessCode(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     attempt_count: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0, server_default=text("0"))
     max_attempts: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=5, server_default=text("5"))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
-    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, default=None)
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, default=None)
     invalidated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, default=None)
 

@@ -26,8 +26,12 @@ Estados: `accepted` · `pending` · `superseded`
 | DEC-INF-001 | 2026-08-02 | Mount de PostgreSQL 18 en `/var/lib/postgresql` (no `.../data`) | Imagen oficial PG 18+ | `compose.yaml` | Docker Hub postgres; `SPRINT_0_VALIDATION.md` | `accepted` |
 | DEC-INF-002 | 2026-08-02 | Añadir `httpx` solo en extras `dev` | Requerido por `TestClient` / Starlette para pytest | `pyproject.toml` | Validación Sprint 0 | `accepted` |
 | DEC-INF-003 | 2026-08-02 | Tarea técnica `health.ping` y rutas Beat hacia cola `maintenance` | Worker no escuchaba cola default; ping no modifica datos | `services/worker` | Validación Sprint 0 | `accepted` |
+| DEC-AUTH-001 | 2026-08-02 | OTP: HMAC-SHA256 con pepper obligatorio versionado (`CASHANDO_OTP_PEPPER` + `CASHANDO_OTP_PEPPER_VERSION`); contexto `access_code_id`+`purpose`+código | Espacio de 6 dígitos + rotación de pepper; sin scrypt | `packages/cashando/security/otp.py` | Plan Historia 1.1 / 1.1A | `accepted` |
+| DEC-AUTH-002 | 2026-08-02 | `access_codes.sent_at` nullable: NULL hasta envío aceptado; `created_at` = solicitud/generación | Distinguir generación vs entrega | Migración `0002` | Plan Historia 1.1 | `accepted` |
+| DEC-AUTH-003 | 2026-08-02 | Índice único parcial `uq_access_codes_one_active_per_email_purpose` sobre `(user_email_id, purpose) WHERE status = 'ACTIVE'` | Un solo código activo concurrente por correo/propósito | Migración `0002` | Plan Historia 1.1 | `accepted` |
 
 ## Notas
 
 - Cualquier desviación funcional debe versionarse en la especificación funcional antes de implementarse.
 - Las filas `pending` deben resolverse en un sprint posterior sin improvisar comportamiento.
+- Valor persistido de estado activo en `access_codes.status`: texto `'ACTIVE'` (`native_enum=False`).

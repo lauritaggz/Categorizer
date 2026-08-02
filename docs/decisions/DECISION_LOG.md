@@ -34,6 +34,11 @@ Estados: `accepted` · `pending` · `superseded`
 | DEC-AUTH-006 | 2026-08-02 | Fallback de rate-limit a conteo `LoginAttempt` en PostgreSQL si Redis falla | No desactivar control de abuso | `rate_limit.py` | Historia 1.1B | `accepted` |
 | DEC-AUTH-007 | 2026-08-02 | Cooldown LOGIN usa `AccessCode.created_at` (cualquier status cuenta); no `sent_at` | Alineado a semántica solicitud vs envío | `auth/cooldown.py` | Historia 1.1B | `accepted` |
 | DEC-AUTH-008 | 2026-08-02 | Mapeo interno→`LoginAttemptResult` sin alterar enums: p.ej. desconocido/`cooldown`→`CODE_REQUESTED`+`failure_reason`; RL→`RATE_LIMITED`; paused→`ACCOUNT_PAUSED` | Modelo existente insuficiente para todos los matices | `auth/login_attempts.py` | Historia 1.1B | `accepted` |
+| DEC-AUTH-009 | 2026-08-02 | `LoginAttempt` de solicitud ALLOWED lo registra **1.1B**; 1.1C no inserta un segundo intento al persistir el código | Evitar doble conteo en fallback PG de rate-limit | `persist_access_code_request.py` | Historia 1.1C | `accepted` |
+| DEC-AUTH-010 | 2026-08-02 | Invalidación de códigos ACTIVE previos: `status=INVALIDATED` + `invalidated_at`; sin columna de motivo en el modelo | No inventar migración para reason | `AccessCode` | Historia 1.1C | `accepted` |
+| DEC-AUTH-011 | 2026-08-02 | Serializar solicitudes por `SELECT UserEmail … FOR UPDATE` antes de invalidar/insertar; índice parcial como red de seguridad | Concurrencia sin lock Redis de dominio | `persist_access_code_request.py` | Historia 1.1C | `accepted` |
+| DEC-AUTH-012 | 2026-08-02 | Compensación PG↔Redis: flush→`SET NX` OTP→commit; fallo Redis⇒rollback; fallo commit⇒`DEL` best-effort | Evitar OTP huérfano o filas sin OTP | `otp_ephemeral_store.py` | Historia 1.1C | `accepted` |
+| DEC-AUTH-013 | 2026-08-02 | Outbox `notification.send` con `payload_safe` solo IDs (`notification_id`, `access_code_id`); sin publicar Celery en 1.1C | Minimización; outbox transaccional | `persist_access_code_request.py` | Historia 1.1C | `accepted` |
 
 ## Notas
 

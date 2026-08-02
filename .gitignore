@@ -47,3 +47,10 @@ CashAndo_Starter_Tecnico_v0.1.zip
 coverage/
 .tox/
 .nox/
+cat >> .gitignore <<'EOF'
+
+# Celery Beat runtime files
+celerybeat-schedule
+celerybeat-schedule-*
+celerybeat-schedule.*
+EOF

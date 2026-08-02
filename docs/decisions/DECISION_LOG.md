@@ -29,6 +29,11 @@ Estados: `accepted` · `pending` · `superseded`
 | DEC-AUTH-001 | 2026-08-02 | OTP: HMAC-SHA256 con pepper obligatorio versionado (`CASHANDO_OTP_PEPPER` + `CASHANDO_OTP_PEPPER_VERSION`); contexto `access_code_id`+`purpose`+código | Espacio de 6 dígitos + rotación de pepper; sin scrypt | `packages/cashando/security/otp.py` | Plan Historia 1.1 / 1.1A | `accepted` |
 | DEC-AUTH-002 | 2026-08-02 | `access_codes.sent_at` nullable: NULL hasta envío aceptado; `created_at` = solicitud/generación | Distinguir generación vs entrega | Migración `0002` | Plan Historia 1.1 | `accepted` |
 | DEC-AUTH-003 | 2026-08-02 | Índice único parcial `uq_access_codes_one_active_per_email_purpose` sobre `(user_email_id, purpose) WHERE status = 'ACTIVE'` | Un solo código activo concurrente por correo/propósito | Migración `0002` | Plan Historia 1.1 | `accepted` |
+| DEC-AUTH-004 | 2026-08-02 | Claves Redis de rate-limit sin PII: `auth:rl:email\|ip:<sha256(canónico)>` (digest, no cifrado) | Evitar correo/IP legibles en Redis | `infrastructure/redis_keys.py` | Historia 1.1B | `accepted` |
+| DEC-AUTH-005 | 2026-08-02 | Ventana fija 1 h atómica vía script Lua (`INCR` + `EXPIRE` solo en primera clave) | Evitar claves sin TTL bajo concurrencia | `infrastructure/rate_limit.py` | Historia 1.1B | `accepted` |
+| DEC-AUTH-006 | 2026-08-02 | Fallback de rate-limit a conteo `LoginAttempt` en PostgreSQL si Redis falla | No desactivar control de abuso | `rate_limit.py` | Historia 1.1B | `accepted` |
+| DEC-AUTH-007 | 2026-08-02 | Cooldown LOGIN usa `AccessCode.created_at` (cualquier status cuenta); no `sent_at` | Alineado a semántica solicitud vs envío | `auth/cooldown.py` | Historia 1.1B | `accepted` |
+| DEC-AUTH-008 | 2026-08-02 | Mapeo interno→`LoginAttemptResult` sin alterar enums: p.ej. desconocido/`cooldown`→`CODE_REQUESTED`+`failure_reason`; RL→`RATE_LIMITED`; paused→`ACCOUNT_PAUSED` | Modelo existente insuficiente para todos los matices | `auth/login_attempts.py` | Historia 1.1B | `accepted` |
 
 ## Notas
 

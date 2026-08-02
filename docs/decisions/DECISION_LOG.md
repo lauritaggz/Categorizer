@@ -39,6 +39,10 @@ Estados: `accepted` · `pending` · `superseded`
 | DEC-AUTH-011 | 2026-08-02 | Serializar solicitudes por `SELECT UserEmail … FOR UPDATE` antes de invalidar/insertar; índice parcial como red de seguridad | Concurrencia sin lock Redis de dominio | `persist_access_code_request.py` | Historia 1.1C | `accepted` |
 | DEC-AUTH-012 | 2026-08-02 | Compensación PG↔Redis: flush→`SET NX` OTP→commit; fallo Redis⇒rollback; fallo commit⇒`DEL` best-effort | Evitar OTP huérfano o filas sin OTP | `otp_ephemeral_store.py` | Historia 1.1C | `accepted` |
 | DEC-AUTH-013 | 2026-08-02 | Outbox `notification.send` con `payload_safe` solo IDs (`notification_id`, `access_code_id`); sin publicar Celery en 1.1C | Minimización; outbox transaccional | `persist_access_code_request.py` | Historia 1.1C | `accepted` |
+| DEC-AUTH-014 | 2026-08-02 | Validación de correo con `EmailStr` → HTTP **422** estándar de FastAPI/Pydantic (no forzar 400) | Consistencia con el framework | `schemas/auth.py` | Historia 1.1D | `accepted` |
+| DEC-AUTH-015 | 2026-08-02 | IP cliente desde `request.client.host` únicamente; sin confiar en `X-Forwarded-For`/`Forwarded` hasta configurar proxies confiables en producción | Evitar spoofing | `client_ip.py` | Historia 1.1D | `accepted` |
+| DEC-AUTH-016 | 2026-08-02 | Mapeo HTTP: silenciosos→202 idéntico; `IP_RATE_LIMITED`→429+`Retry-After`; infra→503 genérico; IP inválida/ausente→503 | Anti-enumeración + abuso | `routers/auth.py` | Historia 1.1D | `accepted` |
+| DEC-AUTH-017 | 2026-08-02 | Commit de `LoginAttempt` de 1.1B en caminos no-ALLOWED; en ALLOWED el commit lo hace 1.1C (sin commit extra del endpoint) | Persistencia de abuso sin doble commit | `routers/auth.py` | Historia 1.1D | `accepted` |
 
 ## Notas
 

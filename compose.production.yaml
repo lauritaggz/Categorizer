@@ -1,0 +1,34 @@
+services:
+  frontend:
+    restart: unless-stopped
+    volumes: []
+
+  api:
+    restart: unless-stopped
+    command: uvicorn services.api.app.main:app --host 0.0.0.0 --port 8000
+    volumes:
+      - temporary_data:/data/temporary
+
+  email-ingestion:
+    restart: unless-stopped
+    command: uvicorn services.email_ingestion.app.main:app --host 0.0.0.0 --port 8001
+    volumes:
+      - temporary_data:/data/temporary
+
+  worker:
+    restart: unless-stopped
+    volumes:
+      - temporary_data:/data/temporary
+
+  scheduler:
+    restart: unless-stopped
+    volumes:
+      - temporary_data:/data/temporary
+
+  postgres:
+    restart: unless-stopped
+    ports: []
+
+  redis:
+    restart: unless-stopped
+    ports: []

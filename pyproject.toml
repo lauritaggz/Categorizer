@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cashando"
+version = "0.1.0"
+description = "CashAndo technical starter"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+  "fastapi==0.139.0",
+  "uvicorn[standard]==0.50.0",
+  "sqlalchemy[asyncio]==2.0.51",
+  "alembic==1.18.5",
+  "psycopg[binary,pool]==3.3.4",
+  "pydantic-settings==2.14.2",
+  "celery[redis]==5.6.2",
+  "redis>=6.2,<7",
+  "python-multipart>=0.0.20,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<9",
+  "pytest-asyncio>=1.1,<2",
+  "ruff>=0.12,<1",
+  "mypy>=1.17,<2",
+  "httpx>=0.28,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["packages"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["packages", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+# El bootstrap del starter (modelos/migraciones) acumula deuda de estilo;
+# no se reescribe en la validación de infraestructura del Sprint 0.
+extend-exclude = ["migrations", "packages/cashando"]
+
+[tool.ruff.lint]
+ignore = ["I001"]
+
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+packages = ["cashando"]

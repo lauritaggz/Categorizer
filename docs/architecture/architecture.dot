@@ -1,0 +1,33 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="transparent", pad=0.3, nodesep=0.5, ranksep=0.7];
+  node [shape=box, style="rounded,filled", fillcolor="#EAF3FF", color="#32689A", fontname="DejaVu Sans"];
+  edge [color="#51697F"];
+  User [label="Usuario"];
+  Frontend [label="React + Vite"];
+  API [label="FastAPI + Uvicorn
+API"];
+  Email [label="Email ingestion
+FastAPI"];
+  Redis [label="Redis
+Celery broker"];
+  Worker [label="Celery workers
+statements / reports / billing"];
+  Scheduler [label="Celery Beat
+scheduler"];
+  PG [label="PostgreSQL
+fuente de verdad", shape=cylinder, fillcolor="#F3EEFF", color="#6B4EA0"];
+  Temp [label="Almacenamiento
+temporal PDF", shape=folder, fillcolor="#FFF3E5", color="#A76927"];
+  User -> Frontend;
+  User -> Email;
+  Frontend -> API [label="HTTPS REST"];
+  Email -> PG;
+  Email -> Temp;
+  Email -> Redis;
+  API -> PG;
+  API -> Redis;
+  Scheduler -> Redis;
+  Redis -> Worker;
+  Worker -> PG;
+  Worker -> Temp;
+}

@@ -1,0 +1,49 @@
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+
+# Node / frontend
+node_modules/
+apps/frontend/dist/
+.vite/
+
+# Almacenamiento temporal (se versiona solo el marcador)
+storage/temporary/*
+!storage/temporary/.gitkeep
+
+# Logs y sistema
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Artefactos locales no versionables
+backups/
+exports/
+uploads/
+
+# Copia de entrega del starter (no es código fuente activo; no eliminar sin respaldo)
+CashAndo_Starter_Tecnico_v0.1.zip
+
+# Cobertura y reportes locales de herramientas
+coverage/
+.tox/
+.nox/

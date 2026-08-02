@@ -1,0 +1,29 @@
+# CashAndo — overlays de desarrollo local.
+# Uso: docker compose -f compose.yaml -f compose.dev.yaml up --build
+#
+# La mayor parte de la configuración de desarrollo (reload, puertos, volúmenes)
+# vive hoy en compose.yaml. Este archivo queda preparado para overrides
+# adicionales sin tocar el stack base ni el de producción.
+
+name: cashando
+
+services:
+  api:
+    environment:
+      CASHANDO_ENV: development
+      CASHANDO_LOG_LEVEL: DEBUG
+
+  email-ingestion:
+    environment:
+      CASHANDO_ENV: development
+      CASHANDO_LOG_LEVEL: DEBUG
+
+  worker:
+    environment:
+      CASHANDO_ENV: development
+      CASHANDO_LOG_LEVEL: DEBUG
+
+  scheduler:
+    environment:
+      CASHANDO_ENV: development
+      CASHANDO_LOG_LEVEL: DEBUG

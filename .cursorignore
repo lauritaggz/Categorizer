@@ -1,0 +1,26 @@
+# Secretos y entorno
+.env
+.env.*
+
+# Almacenamiento y datos sensibles
+storage/temporary/
+backups/
+exports/
+uploads/
+secrets/
+private-fixtures/
+real-statements/
+
+# Material criptográfico
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Cachés de herramientas (ruido para el agente)
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/node_modules/
+**/.vite/

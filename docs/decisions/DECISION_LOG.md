@@ -1,0 +1,33 @@
+# Registro de decisiones — CashAndo
+
+Solo se registran decisiones visibles en los documentos maestros o en el repositorio. No se inventan decisiones nuevas de producto.
+
+Estados: `accepted` · `pending` · `superseded`
+
+| ID | Fecha | Decisión | Motivo | Impacto | Documento de respaldo | Estado |
+| --- | --- | --- | --- | --- | --- | --- |
+| DEC-TEC-001 | 2026-08-01 | Frontend React 19 + TypeScript + Vite | Stack declarado para la interfaz web | `apps/frontend` | Especificación Técnica Maestra v0.1 §2 | `accepted` |
+| DEC-TEC-002 | 2026-08-01 | API FastAPI con Uvicorn | API HTTP del producto | `services/api` | Técnica v0.1 §2–3 | `accepted` |
+| DEC-TEC-003 | 2026-08-01 | PostgreSQL como fuente de verdad | Estado funcional, financiero, auditoría y outbox | Persistencia y migraciones | Técnica v0.1 §2–3, §7 | `accepted` |
+| DEC-TEC-004 | 2026-08-01 | SQLAlchemy 2 + Alembic | ORM y evolución de esquema | `packages/cashando`, `migrations/` | Técnica v0.1 §2, §9 | `accepted` |
+| DEC-TEC-005 | 2026-08-01 | Celery + Redis como broker temporal | Trabajos asíncronos; Redis reconstruible | worker, scheduler, Redis | Técnica v0.1 §2–4, §7.13 | `accepted` |
+| DEC-TEC-006 | 2026-08-01 | Monorepo con servicios contenerizados (no microservicios puros en MVP) | Independencia de procesos con DB compartida | Compose y estructura | Técnica v0.1 §2 | `accepted` |
+| DEC-TEC-007 | 2026-08-01 | Procesamiento determinístico; CashAndo no utiliza IA | Principio de producto | Parsers, reglas, informes | Técnica v0.1 §2, §7.14; Funcional v0.3 | `accepted` |
+| DEC-TEC-008 | 2026-08-01 | PDF de cartolas solo en almacenamiento temporal con retención | Privacidad y minimización | `storage/temporary`, worker | Técnica v0.1 §3, §5.3 | `accepted` |
+| DEC-TEC-009 | 2026-08-01 | Acceso sin contraseña tradicional (OTP) | Modelo de identidad del producto | Sprint 1 | Funcional v0.3 §6; Técnica §5.1 | `accepted` |
+| DEC-TEC-010 | 2026-08-01 | Propiedad de escritura por servicio (api / email-ingestion / workers / scheduler) | Límites de responsabilidad | Servicios | Técnica v0.1 §8 | `accepted` |
+| DEC-TEC-011 | 2026-08-01 | Migración `0001` bootstrap desde metadata; congelar antes de producción | Velocidad inicial vs. control productivo | `migrations/` | Técnica v0.1 §9; README starter | `accepted` |
+| DEC-ORG-001 | 2026-08-02 | Documentos maestros viven solo en `docs/source-of-truth/` | Evitar copias en `public/` o raíz | Docs, frontend | Organización Sprint 0 | `accepted` |
+| DEC-ORG-002 | 2026-08-02 | Mantener temporalmente `packages/cashando` monolítico | Partir rompería imports del starter | Paquetes modulares | `PROJECT_STRUCTURE.md` | `pending` |
+| DEC-ORG-003 | 2026-08-02 | Scheduler como proceso separado que **reutiliza** `services.worker.app.celery_app` (sin duplicar app Celery) | Coherente con el starter; Beat y worker comparten schedule/tareas | `compose.yaml`, `services/scheduler` | Técnica §3; validación Sprint 0 | `accepted` |
+| DEC-ORG-004 | 2026-08-02 | ZIP del starter ignorado por Git; se conserva en disco sin usarlo en builds | No es código activo; no eliminar sin respaldo | `.gitignore` | Validación Sprint 0 | `accepted` |
+| DEC-ORG-005 | 2026-08-02 | Licencia formal pendiente; `LICENSE` solo documenta el pendiente (sin permisos OSS) | Evitar declarar redistribución sin decisión | `LICENSE` | Validación Sprint 0 | `pending` |
+| DEC-ORG-006 | 2026-08-02 | Modelos físicos extensos vs. lógica de producto aún no implementada | Esquema bootstrap ≠ producto terminado | Alcance de sprints | Técnica §5; starter | `pending` |
+| DEC-INF-001 | 2026-08-02 | Mount de PostgreSQL 18 en `/var/lib/postgresql` (no `.../data`) | Imagen oficial PG 18+ | `compose.yaml` | Docker Hub postgres; `SPRINT_0_VALIDATION.md` | `accepted` |
+| DEC-INF-002 | 2026-08-02 | Añadir `httpx` solo en extras `dev` | Requerido por `TestClient` / Starlette para pytest | `pyproject.toml` | Validación Sprint 0 | `accepted` |
+| DEC-INF-003 | 2026-08-02 | Tarea técnica `health.ping` y rutas Beat hacia cola `maintenance` | Worker no escuchaba cola default; ping no modifica datos | `services/worker` | Validación Sprint 0 | `accepted` |
+
+## Notas
+
+- Cualquier desviación funcional debe versionarse en la especificación funcional antes de implementarse.
+- Las filas `pending` deben resolverse en un sprint posterior sin improvisar comportamiento.

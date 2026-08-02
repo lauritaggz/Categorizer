@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="transparent", pad=0.3, nodesep=0.35, ranksep=0.7];
+  node [shape=record, style="rounded,filled", fillcolor="#F7FAFD", color="#46627A", fontname="DejaVu Sans", fontsize=10];
+  User [label="{USER|emails\lsessions\lsubscription\l}"];
+  Account [label="{BANK ACCOUNT|identifiers\lcredential\lstatus history\l}"];
+  Statement [label="{STATEMENT|email + attachment\lattempts\lvalidations\l}"];
+  Movement [label="{MOVEMENT|classification\lhistory\ltransfer match\l}"];
+  Period [label="{MONTHLY PERIOD|expected accounts\lconsolidations\l}"];
+  Report [label="{REPORT|versions\linsights\lreferences\l}"];
+  Billing [label="{BILLING|period charge\lattempts\ldelivery\lrefunds\l}"];
+  Cross [label="{CROSS-CUTTING|pending actions\lnotifications\laudit\lprivacy\loutbox\l}"];
+  User -> Account [label="1:N"];
+  User -> Period [label="1:N"];
+  Account -> Statement [label="1:N"];
+  Statement -> Movement [label="1:N"];
+  Movement -> Period [label="N:1"];
+  Period -> Report [label="1:0..1"];
+  Report -> Billing [label="1:0..1"];
+  User -> Cross [label="1:N"];
+}

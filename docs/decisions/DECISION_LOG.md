@@ -43,6 +43,11 @@ Estados: `accepted` · `pending` · `superseded`
 | DEC-AUTH-015 | 2026-08-02 | IP cliente desde `request.client.host` únicamente; sin confiar en `X-Forwarded-For`/`Forwarded` hasta configurar proxies confiables en producción | Evitar spoofing | `client_ip.py` | Historia 1.1D | `accepted` |
 | DEC-AUTH-016 | 2026-08-02 | Mapeo HTTP: silenciosos→202 idéntico; `IP_RATE_LIMITED`→429+`Retry-After`; infra→503 genérico; IP inválida/ausente→503 | Anti-enumeración + abuso | `routers/auth.py` | Historia 1.1D | `accepted` |
 | DEC-AUTH-017 | 2026-08-02 | Commit de `LoginAttempt` de 1.1B en caminos no-ALLOWED; en ALLOWED el commit lo hace 1.1C (sin commit extra del endpoint) | Persistencia de abuso sin doble commit | `routers/auth.py` | Historia 1.1D | `accepted` |
+| DEC-AUTH-018 | 2026-08-02 | Reclamo Outbox con `FOR UPDATE SKIP LOCKED`; PENDING/FAILED_RETRYABLE → PUBLISHING → Celery → PUBLISHED; fallo broker → FAILED_RETRYABLE | Concurrencia sin Redis como SoT | `outbox/dispatcher.py` | Historia 1.1E | `accepted` |
+| DEC-AUTH-019 | 2026-08-02 | Tarea Celery `send_notification(outbox_event_id)` solo con ID; consumidor idempotente ante republicación | Duplicación broker inevitable | `tasks.py` | Historia 1.1E | `accepted` |
+| DEC-AUTH-020 | 2026-08-02 | Adaptador `development` escribe buzón local gitignored; bloqueado fuera de development/test; sin SMTP real | Entrega segura en MVP | `notifications/dev_mailbox.py` | Historia 1.1E | `accepted` |
+| DEC-AUTH-021 | 2026-08-02 | Tras ACCEPTED: commit PG (`sent_at`, Attempt, Notification) y luego `DEL` OTP Redis best-effort | OTP no vuelve a PostgreSQL | `process_access_code.py` | Historia 1.1E | `accepted` |
+| DEC-AUTH-022 | 2026-08-02 | Fallo temporal: OTP permanece + reintento Celery; permanente: invalida AccessCode y borra OTP | Enums existentes sin migración | `process_access_code.py` | Historia 1.1E | `accepted` |
 
 ## Notas
 

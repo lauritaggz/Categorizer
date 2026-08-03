@@ -12,6 +12,28 @@ celery -A services.worker.app.celery_app:celery_app beat
 
 Es coherente con el starter: un solo `celery_app`, dos procesos (worker y beat). **No** se duplica la aplicación Celery solo para separar carpetas.
 
+## Historia 1.1E
+
+- Tarea `cashando.dispatch_outbox` en cola `maintenance`.
+- Intervalo de desarrollo: `CASHANDO_OUTBOX_DISPATCH_INTERVAL_SECONDS` (default 5s).
+- Publica `cashando.send_notification` con **solo** `outbox_event_id`.
+
+## Buzón de desarrollo
+
+Mensajes locales (no SMTP real):
+
+```text
+storage/temporary/dev-mailbox/
+```
+
+o `CASHANDO_DEV_MAILBOX_PATH`. Limpiar con:
+
+```text
+rm -rf storage/temporary/dev-mailbox/*
+```
+
+El directorio está en `.gitignore`.
+
 ## Estado
 
 - Dockerfile y carpeta presentes para el monorepo.

@@ -30,6 +30,14 @@ class Settings(BaseSettings):
     auth_email_rate_limit_per_hour: int = 10
     auth_ip_rate_limit_per_hour: int = 30
 
+    # Notifications / outbox (Historia 1.1E)
+    notification_provider: str = "development"
+    dev_mailbox_path: Path = Path("storage/temporary/dev-mailbox")
+    outbox_batch_size: int = 50
+    outbox_dispatch_interval_seconds: int = 5
+    notification_retry_base_seconds: int = 5
+    notification_max_attempts: int = 3
+
     @field_validator("otp_pepper")
     @classmethod
     def otp_pepper_must_not_be_empty(cls, value: SecretStr) -> SecretStr:
@@ -49,6 +57,10 @@ class Settings(BaseSettings):
         "auth_code_resend_seconds",
         "auth_email_rate_limit_per_hour",
         "auth_ip_rate_limit_per_hour",
+        "outbox_batch_size",
+        "outbox_dispatch_interval_seconds",
+        "notification_retry_base_seconds",
+        "notification_max_attempts",
     )
     @classmethod
     def positive_auth_limits(cls, value: int) -> int:

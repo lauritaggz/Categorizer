@@ -28,9 +28,9 @@ celery_app.conf.update(
         "health.ping": {"queue": "maintenance"},
     },
     beat_schedule={
-        "dispatch-outbox-every-minute": {
+        "dispatch-outbox": {
             "task": "cashando.dispatch_outbox",
-            "schedule": 60.0,
+            "schedule": float(settings.outbox_dispatch_interval_seconds),
         },
         "detect-stuck-tasks-every-five-minutes": {
             "task": "cashando.detect_stuck_tasks",

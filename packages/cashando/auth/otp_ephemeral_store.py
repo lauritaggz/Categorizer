@@ -19,6 +19,10 @@ class EphemeralOtpStore(Protocol):
     async def set_nx(self, access_code_id: uuid.UUID, otp: str, ttl_seconds: int) -> bool:
         """Store OTP if absent. Return True on success, False if key already exists."""
 
+    async def get(self, access_code_id: uuid.UUID) -> str | None:
+        """Return OTP plaintext if present; never log the value."""
+        ...
+
     async def delete(self, access_code_id: uuid.UUID) -> None:
         """Best-effort delete. Must not raise for ordinary Redis failures."""
 
@@ -34,6 +38,13 @@ class RedisEphemeralOtpStore:
         # SET NX EX — atomic; never log otp or key value.
         result = await self._redis.set(key, otp, nx=True, ex=ttl_seconds)
         return bool(result)
+
+    async def get(self, access_code_id: uuid.UUID) -> str | None:
+        key = otp_ephemeral_key(access_code_id)
+        value = await self._redis.get(key)
+        if value is None:
+            return None
+        return str(value)
 
     async def delete(self, access_code_id: uuid.UUID) -> None:
         key = otp_ephemeral_key(access_code_id)

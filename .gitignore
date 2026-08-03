@@ -28,6 +28,9 @@ apps/frontend/dist/
 storage/temporary/*
 !storage/temporary/.gitkeep
 
+# Buzón local de desarrollo (Historia 1.1E) — limpiar con: rm -rf storage/temporary/dev-mailbox/*
+storage/temporary/dev-mailbox/
+
 # Logs y sistema
 *.log
 .DS_Store
@@ -47,10 +50,8 @@ CashAndo_Starter_Tecnico_v0.1.zip
 coverage/
 .tox/
 .nox/
-cat >> .gitignore <<'EOF'
 
 # Celery Beat runtime files
 celerybeat-schedule
 celerybeat-schedule-*
 celerybeat-schedule.*
-EOF
